@@ -1,10 +1,19 @@
 <header class="site-header">
-  <a href="{{ .Site.BaseURL }}">
-    <h1 class="site-title">{{ .Site.Title }}</h1>
-  </a>
-  <nav class="site-nav">
-    {{ range .Site.Menus.main }}
-    <a href="{{ .URL }}">{{ .Name }}</a>
-    {{ end }}
+  <a href="{{ .Site.Home.RelPermalink }}" class="site-brand">{{ .Site.Title }}</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    {{- $current := . -}}
+    {{- range .Site.Menus.main }}
+      {{- $isExternal := hasPrefix .URL "http" -}}
+      {{- $menuBase := strings.TrimSuffix "/" .URL -}}
+      {{- $isBlogsActive := and (eq .URL "/blogs/") (or (hasPrefix $current.RelPermalink "/blogs") (hasPrefix $current.RelPermalink "/posts")) -}}
+      {{- $isActive := or $isBlogsActive (and (not $isExternal) (ne $menuBase "") (hasPrefix $current.RelPermalink $menuBase)) -}}
+      <a href="{{ .URL }}"
+         class="nav-link{{ if $isActive }} is-active{{ end }}"
+         {{- if $isActive }} aria-current="page"{{ end -}}
+         {{- if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end -}}>
+        {{- .Name -}}
+        {{- if $isExternal }}<span class="nav-ext" aria-hidden="true">↗</span>{{ end -}}
+      </a>
+    {{- end }}
   </nav>
-</header> 
+</header>

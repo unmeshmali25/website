@@ -1,16 +1,17 @@
 {{ define "main" }}
-  <header class="page-header">
-    <h1>{{ .Title }}</h1>
-  </header>
-  <div class="posts-list">
-    {{ $paginator := .Paginate (.Pages.ByDate.Reverse) }}
-    {{ range $paginator.Pages }}
-    <div class="post-item">
-      {{ if not (in .RelPermalink "/weekly/") }}
-      <span class="post-date">{{ .Date.Format "Jan 2 2006" }}</span>
-      {{ end }}
-      <a href="{{ .Permalink }}">{{ .Title }}</a>
-    </div>
+<header class="page-intro">
+  <h1 class="page-title">{{ .Title }}</h1>
+</header>
+<div class="essays-simple-list">
+  {{ $paginator := .Paginate (.Pages.ByDate.Reverse) }}
+  {{ range $paginator.Pages }}
+  <div class="essay-simple-item">
+    {{ if not .Date.IsZero }}
+    <span class="essay-simple-date">{{ .Date.Format "Jan 2, 2006" }}</span>
     {{ end }}
+    <a href="{{ .RelPermalink }}" class="essay-simple-title">{{ .Title }}</a>
   </div>
+  {{ end }}
+</div>
+{{ template "_internal/pagination.html" . }}
 {{ end }}

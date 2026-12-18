@@ -6,49 +6,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {{- partial "favicon.html" . -}}
-  <title>{{- block "title" . }}{{ with .Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{- end }}</title>
+  <title>{{- block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{ end }}{{- end }}</title>
 
   {{- partial "seo_tags.html" . -}}
   <meta name="referrer" content="no-referrer-when-downgrade" />
 
   {{ with .OutputFormats.Get "rss" -}}
-  {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+  {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .RelPermalink $.Site.Title | safeHTML }}
   {{ end -}}
 
   {{- partial "style.html" . -}}
   {{- partial "custom_head.html" . -}}
 </head>
 
-<body>
+{{- $bodyClasses := slice -}}
+{{- if .IsHome }}{{ $bodyClasses = $bodyClasses | append "page-home" }}{{ end -}}
+{{- if eq .Section "projects" -}}
+  {{- $bodyClasses = $bodyClasses | append "page-projects" -}}
+  {{- if .IsPage }}{{ $bodyClasses = $bodyClasses | append "page-project-single" }}{{ end -}}
+{{- end -}}
+<body{{ with $bodyClasses }} class="{{ delimit . " " }}"{{ end }}>
+  {{- partial "header.html" . -}}
   <main>
-    {{/* Consistent header across all pages */}}
-    <div class="homepage-grid">
-      <div class="left-column">
-        <a href="{{ .Site.BaseURL }}">
-          <img src="/images/Unmesh_Photo.jpeg" alt="Unmesh Mali" class="profile-photo">
-        </a>
-      </div>
-      <div class="right-column">
-        <div class="site-header-container">
-          <a href="{{ .Site.BaseURL }}" class="title-link">
-            <h1 class="site-title">{{ .Site.Title }}</h1>
-          </a>
-          <nav class="site-nav">
-            {{ range .Site.Menus.main }}
-              <a href="{{ .URL }}">{{ .Name }}</a>
-            {{ end }}
-          </nav>
-        </div>
-      </div>
-    </div>
-
-    <hr>
-    
-    {{/* Page-specific content */}}
     {{- block "main" . }}{{- end }}
-    
   </main>
-  <footer>
+  <footer class="site-footer">
     {{- partial "footer.html" . -}}
   </footer>
 

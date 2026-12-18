@@ -1,21 +1,26 @@
 {{ define "main" }}
-{{ if not .Params.menu }}
-<h1 class="post-title">{{ .Title }}</h1>
-<p>
-  <i>
-    <time datetime='{{ .Date.Format "2006-01-02" }}'>
-      {{ .Date.Format (default "02 Jan, 2006" .Site.Params.dateFormat) }}
-    </time>
-  </i>
-</p>
-{{ end }}
-<content>
-  {{ .Content }}
-</content>
-<p>
-  {{ range (.GetTerms "tags") }}
-  <a href="{{ .Permalink }}">#{{ .LinkTitle }}</a>
+<article class="single-page">
+  {{ if not .Params.hideTitle }}
+  <header class="article-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{ if and (not .Date.IsZero) (not .Params.hideDate) }}
+    <p class="post-meta">
+      <time datetime='{{ .Date.Format "2006-01-02" }}'>
+        {{ .Date.Format (default "Jan 2, 2006" .Site.Params.dateFormat) }}
+      </time>
+    </p>
+    {{ end }}
+  </header>
   {{ end }}
-</p>
+  <div class="article-content">
+    {{ .Content }}
+  </div>
+  {{ with .GetTerms "tags" }}
+  <div class="post-tags">
+    {{ range . }}
+    <a href="{{ .RelPermalink }}" class="obsidian-tag">#{{ .LinkTitle }}</a>
+    {{ end }}
+  </div>
+  {{ end }}
+</article>
 {{ end }}
-

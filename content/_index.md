@@ -1,12 +1,8 @@
 +++
-title = "Welcome to My Blog"
+title = "Unmesh Mali"
+description = "Senior Data Scientist / Senior Machine Learning Engineer at CVS Health. Technical reports, projects, and writing on ML, data engineering, and AI agents."
 +++
 
-<img src="/images/my-profile-photo.heic" alt="A descriptive caption for the image" style="width: 150px; border-radius: 50%;" />
+Senior Data Scientist / Senior Machine Learning Engineer at **CVS Health** (Offer Engine) — delivering 1B+ personalized offers every week to 95M customers through uplift modeling, propensity modeling, ML, and MLOps.
 
-Welcome to my corner of the internet. Here I write about tech, travel, and life.
-
-<div class="buttons">
-  <a href="/blogs/" role="button">Blogs</a>
-  <a href="/about/" role="button">About me</a>
-</div>
+Navigating the danger and excitement of a not-too-distant AGI future as a tech worker — building systems, writing technical reports, and sharing what I learn along the way.

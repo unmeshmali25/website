@@ -1,11 +1,12 @@
 {{ define "main" }}
-<h1>Essays</h1>
+<header class="page-intro">
+  <h1 class="page-title">{{ .Title }}</h1>
+</header>
 <div class="essays-simple-list">
   {{ range .Paginator.Pages }}
     <div class="essay-simple-item">
       <span class="essay-simple-date">{{ .Date.Format "Jan 2, 2006" }}</span>
-      <span class="essay-simple-separator">—</span>
-      <a href="{{ .Permalink }}" class="essay-simple-title">{{ .Title }}</a>
+      <a href="{{ .RelPermalink }}" class="essay-simple-title">{{ .Title }}</a>
     </div>
   {{ end }}
 </div>

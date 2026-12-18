@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="projects-page">
+  <header class="page-intro">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Content }}
+    <div class="page-lead">{{ . }}</div>
+    {{- end }}
+  </header>
+
+  <div class="projects-grid">
+    {{ range .RegularPages.ByWeight }}
+      {{ partial "project_card.html" . }}
+    {{ end }}
+  </div>
+</div>
+{{ end }}

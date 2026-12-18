@@ -1,102 +1,52 @@
 +++
-title = "About Me"
+title = "About"
+layout = "about"
+description = "Career background, experience, and education of Unmesh Mali — Senior Data Scientist / Senior Machine Learning Engineer."
+
+[[experience]]
+  company = "CVS Health"
+  role = "Senior Data Scientist / Senior Machine Learning Engineer — Offer Engine"
+  dates = "2022 – Present"
+  logo = "/images/cvs-logo.png"
+  summary = "Building personalized offer systems serving 1B+ offers every week to 95M customers using uplift modeling and propensity modeling."
+  skills = ["Uplift Modeling", "Propensity Modeling", "Python", "MLOps", "XGBoost", "Personalization"]
+
+[[experience]]
+  company = "Rivian"
+  role = "Senior Algorithms Engineer — Energy & Charging"
+  dates = "2022"
+  logo = "/images/rivian-logo.png"
+  summary = "Developed optimization algorithms for electric vehicle charging infrastructure and energy management systems."
+  skills = ["Algorithms", "Energy Systems", "Optimization", "IoT"]
+
+[[experience]]
+  company = "Sunverge Energy"
+  role = "Algorithms Engineer & Data Scientist — Energy Storage"
+  dates = "2019 – 2022"
+  logo = "/images/sunverge-logo.png"
+  summary = "Built machine learning models for battery energy storage optimization and distributed grid management systems."
+  skills = ["Machine Learning", "Energy Storage", "Data Analysis", "Python"]
+
+[[education]]
+  name = "University of San Francisco"
+  logo = "/images/usf-logo.png"
+
+[[education]]
+  name = "AI Evals for Engineers and PMs"
+  subtitle = "Maven"
+  monogram = "M"
+
+[[education]]
+  name = "ML Bootcamp at FourthBrain AI"
+  subtitle = "Funded by Andrew Ng"
+  logo = "/images/ml-bootcamp-logo.png"
+
+[[education]]
+  name = "CalTech Cloud Computing BootCamp"
+  subtitle = "Partnered with Simplilearn"
+  logo = "/images/simplilearn-logo.png"
 +++
 
-**Welcome to my corner of the internet.** 
+Senior Data Scientist / Senior Machine Learning Engineer on the Offer Engine team at **CVS Health**, working at the intersection of Data Science, Machine Learning, and MLOps — delivering **1B+ personalized offers every week** to **95M customers** through uplift modeling and propensity modeling.
 
-**Join me in surviving through the danger and excitement of a not-too-distant future of AGI as a tech worker.**
-
-I am currently working as a Senior Data Scientist at CVS Health. Specifically, I work in the Offer Engine team of CVS Retail, where my focus is on encouraging customers shop more and often by providing the right offers to the right customers. My job involves part Data Science, part Machine Learning, part MLOPs, and all heart.
-
-Feel free to connect with me on <a href="https://www.linkedin.com/in/unmesh-mali/" role="button">LinkedIn</a> or <a href="https://x.com/unmesh_11" role="button">Twitter</a>
-
-For frequently updated content please check out my <a href="/posts/weekly/" role="button">WeeklyBlogs</a>. 
-
-
-### My Journey
-
-<div class="timeline">
-  <div class="timeline-item">
-    <div class="timeline-marker current"></div>
-    <div class="timeline-content">
-      <div class="company-header">
-        <img src="/images/cvs-logo.png" alt="CVS Health" class="company-logo">
-        <h4>CVS Health</h4>
-        <span class="timeline-date">2022 - Present</span>
-      </div>
-      <p class="role"><strong>Senior Data Scientist - Offer Engine</strong></p>
-      <p>Building personalized offer systems that help millions of customers discover relevant products while optimizing business metrics.</p>
-      <div class="skills-tags">
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">MLOps</span>
-        <span class="skill-tag">XGBoost</span>
-        <span class="skill-tag">Personalization</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="timeline-item">
-    <div class="timeline-marker"></div>
-    <div class="timeline-content">
-      <div class="company-header">
-        <img src="/images/rivian-logo.png" alt="Rivian" class="company-logo">
-        <h4>Rivian</h4>
-        <span class="timeline-date">2022 - 2022</span>
-      </div>
-      <p class="role"><strong>Senior Algorithms Engineer - Energy & Charging</strong></p>
-      <p>Developed optimization algorithms for electric vehicle charging infrastructure and energy management systems.</p>
-      <div class="skills-tags">
-        <span class="skill-tag">Algorithms</span>
-        <span class="skill-tag">Energy Systems</span>
-        <span class="skill-tag">Optimization</span>
-        <span class="skill-tag">IoT</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="timeline-item">
-    <div class="timeline-marker"></div>
-    <div class="timeline-content">
-      <div class="company-header">
-        <img src="/images/sunverge-logo.png" alt="Sunverge Energy" class="company-logo">
-        <h4>Sunverge Energy</h4>
-        <span class="timeline-date">2019 - 2022</span>
-      </div>
-      <p class="role"><strong>Algorithms Engineer & Data Scientist - Energy Storage</strong></p>
-      <p>Built machine learning models for battery energy storage optimization and grid management systems.</p>
-      <div class="skills-tags">
-        <span class="skill-tag">Machine Learning</span>
-        <span class="skill-tag">Energy Storage</span>
-        <span class="skill-tag">Data Analysis</span>
-        <span class="skill-tag">Python</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-### Education & Certifications
-
-<div class="education-grid">
-  <div class="education-item">
-    <img src="/images/usf-logo.png" alt="University of San Francisco" class="education-logo">
-    <div class="education-content">
-      <h4>University of San Francisco</h4>
-    </div>
-  </div>
-  
-  <div class="education-item">
-    <img src="/images/ml-bootcamp-logo.png" alt="ML Bootcamp at FourthBrain" class="education-logo">
-    <div class="education-content">
-      <h4>ML Bootcamp at FourthBrain AI</h4>
-      <p>Funded by Andrew Ng</p>
-    </div>
-  </div>
-
-  <div class="education-item">
-    <img src="/images/simplilearn-logo.png" alt="Simplilearn" class="education-logo">
-    <div class="education-content">
-      <h4>CalTech Cloud Computing BootCamp</h4>
-      <p>Partnered with Simplilearn</p>
-    </div>
-  </div>
-</div>
+Outside of work, I build and evaluate end-to-end systems across AI agents and cloud data engineering, documenting each build as a [technical report](/projects/) alongside [essays and notes](/blogs/).

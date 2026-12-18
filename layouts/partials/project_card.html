@@ -1,0 +1,36 @@
+<article class="project-card">
+  <div class="project-card-top">
+    <h3 class="project-card-title">
+      <a href="{{ .RelPermalink }}">{{ .Params.card_title | default .Title }}</a>
+    </h3>
+    <span class="project-card-meta">
+      {{- .Params.category | default "Report" -}}
+      {{- with .Params.paper_pages }} · {{ . }}p PDF{{ end -}}
+      {{- if not .Date.IsZero }} · {{ .Date.Format "Jan 2006" }}{{ end -}}
+    </span>
+  </div>
+
+  {{- with .Params.summary }}
+  <p class="project-card-summary">{{ . }}</p>
+  {{- end }}
+
+  <div class="project-card-footer">
+    {{- with .Params.tags }}
+    <div class="project-tags">
+      {{- range first 5 . }}
+      <span class="project-tag">{{ . }}</span>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    <div class="project-card-links">
+      <a href="{{ .RelPermalink }}" class="project-card-primary">Paper →</a>
+      {{- with .Params.github }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="project-card-ext">GitHub ↗</a>
+      {{- end }}
+      {{- with .Params.paper }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="project-card-ext">PDF ↗</a>
+      {{- end }}
+    </div>
+  </div>
+</article>

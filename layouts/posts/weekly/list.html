@@ -1,9 +1,12 @@
 {{ define "main" }}
-<h1>Weekly Blogs</h1>
-<div class="posts-grid">
+<header class="page-intro">
+  <h1 class="page-title">{{ .Title }}</h1>
+</header>
+<div class="essays-simple-list">
   {{ range .Paginator.Pages }}
-    <div class="post-card">
-      <a href="{{ .Permalink }}">{{ .Title }}</a>
+    <div class="essay-simple-item">
+      <span class="essay-simple-date">{{ .Date.Format "Jan 2, 2006" }}</span>
+      <a href="{{ .RelPermalink }}" class="essay-simple-title">{{ .Title }}</a>
     </div>
   {{ end }}
 </div>

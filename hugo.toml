@@ -8,7 +8,12 @@ theme = "hugo-bearblog"
 
 [params]
   mainSections = ["posts"]
-
+  description = "Unmesh Mali — Senior Data Scientist / Senior Machine Learning Engineer at CVS Health. Technical reports, engineering projects, and writing on ML, data engineering, and AI agents."
+  hideMadeWithLine = true
+  [params.social]
+    github = "https://github.com/unmeshmali25"
+    linkedin = "https://www.linkedin.com/in/unmesh-mali/"
+    twitter = "https://x.com/unmesh_11"
 
 [markup]
   [markup.goldmark]
@@ -17,14 +22,18 @@ theme = "hugo-bearblog"
 
 [menu]
   [[menu.main]]
-    name = "Blogs"
-    url = "/blogs/"
+    name = "Projects"
+    url = "/projects/"
     weight = 1
   [[menu.main]]
-    name = "About"
-    url = "/about"
+    name = "Blogs"
+    url = "/blogs/"
     weight = 2
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 3
   [[menu.main]]
     name = "GitHub"
     url = "https://github.com/unmeshmali25"
-    weight = 3
+    weight = 4
