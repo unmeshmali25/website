@@ -2,7 +2,7 @@
 title = "Cost-Gated Medallion Lakehouse on Google Cloud for Banking Analytics"
 card_title = "Banking Medallion Lakehouse on GCP"
 date = 2026-12-16
-weight = 2
+weight = 3
 category = "Data Engineering"
 subtitle = "Google Cloud Platform (us-central1) · Technical Report"
 summary = "End-to-end GCP banking data platform combining metadata-driven Cloud SQL CDC and Pub/Sub streaming in a BigQuery Medallion lakehouse, orchestrated by 8 Airflow DAGs with $0 idle cost."

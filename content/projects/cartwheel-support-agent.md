@@ -2,7 +2,7 @@
 title = '"Cartwheel" Support AI Agent: Tooling, Observability & Evals'
 card_title = '"Cartwheel" Support AI Agent'
 date = 2026-12-17
-weight = 1
+weight = 2
 category = "AI Agents & Evals"
 subtitle = "Maven AI Evals Bootcamp · Fork of Course Starter Repo"
 summary = "Multi-role AI support agent built on a fork of the Maven AI Evals starter repo with code-enforced auth, self-hosted Langfuse tracing, a 250-scenario eval suite, and a custom 2D PCA trace-review app."
